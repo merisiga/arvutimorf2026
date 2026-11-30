@@ -1,0 +1,5 @@
+veski+N+Hypot+Sg+Nom#koli+N+Sg+Nom
+kuga+N+Hypot+Sg+Gen#koli+N+Sg+Nom
+koli+N+Sg+Nom#peegel+N+Hypot+Sg+Ine
+õnnelik+A+Hypot+Sg+Gen#veski+N+Hypot+Sg+Nom
+ 
