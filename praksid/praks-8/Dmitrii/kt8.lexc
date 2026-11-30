@@ -8,7 +8,7 @@ Multichar_Symbols
 %>                ! morfeemi piir
 %{NA%}            ! nõrk aste
 
-G1 B1 D1 S1 K1 K2 P1 P2 T1 T2 GK
+G1 B1 D1 S1 K1 K2 P1 P2 T1 T2 GK G3 M1
 
 Definitions
 
@@ -25,7 +25,7 @@ Oletused ;
 
 LEXICON Oletused
 
-< C* V C "+N":0 > tüüp_täpp ; ! või muu jätkuleksikon, mis sobib 1-silbilise kaashäälikulõpulise sõna lõppude kirjeldamiseks
+< C* V C "+N":0 > tüüp_täpp ; ! või muu jätkuleksikon
 < C+ V C+ V "+N":0 > tüüp_pere ;
 < C* V C [a|i|o|u] "+N":0 > tüüp_ema ;
 < C V [s] [i] "+N":0 > tüüp_käsi ;
@@ -34,7 +34,7 @@ LEXICON Oletused
 !UUED TÜÜBID
 < V+ C+ V C+ V "+N":0 > tüüp_aasta ; 
 < V+ C+ [ik] "+N":0 > tüüp_õpik ; 
-< V C V "+N":0 > tüüp_ase ;
+< V C V "+N":0 > tüüp_ese ;
 < C V+ C [e] "+N":0 > tüüp_liige ;
 < V C+ V [s] "+N":0 > tüüp_armas ;
 
@@ -50,13 +50,19 @@ mark+N:marK2 tüüp_täpp ;
 käsi+N:käS1 tüüp_käsi ;
 nimi+N:nim tüüp_tugi ;
 tugi+N:tuG1 tüüp_tugi ;
-vana+A:van tüüp_kena ;
 !UUED TÜÜBID
 aasta+N:aasta tüüp_aasta ;
 õpik+N:õpik tüüp_õpik ;
 ese+N:ese tüüp_ese ;
-liige+N:liik tüüp_liige ;
-armas+N:arm tüüp_armas ; 
+liige+N:liiG3M1e tüüp_liige ;
+
+
+LEXICON tüüp_aasta
+  +Sg+Nom: gi_lopp ;
+  :%{NA%} sg_gen_jt ; 
+  +Sg+Part:%>t gi_lopp ;            
+  +Pl:%>te semkäänded ;
+  +Pl+Part:%>id gi_lopp ;
 
 
 LEXICON tüüp_ema
@@ -97,17 +103,17 @@ LEXICON tüüp_tugi
 
 LEXICON tüüp_ese
   +Sg+Nom: gi_lopp ;
-  :%{NA%}>me sg_gen_jt ; 
+  :%{NA%}%>me sg_gen_jt ; 
   +Sg+Part:%>t gi_lopp ;            
   +Pl:%>mete semkäänded ;
   +Pl+Part:%>meid gi_lopp ;
 
 LEXICON tüüp_liige
-  +Sg+Nom: gi_lopp ;
-  :%>me sg_gen_jt ; 
-  +Sg+Part:%>et gi_lopp ;            
-  +Pl:%>mete semkäänded ;
-  +Pl+Part:%>meid gi_lopp ;
+  +Sg+Nom: gi_lopp ;                
+  :%{NA%} sg_gen_jt ;                 
+  +Sg+Part:%>t gi_lopp ;              
+  +Pl:%{NA%}%>te semkäänded ;         
+  +Pl+Part:%{NA%}%>id gi_lopp ;       
 
 LEXICON tüüp_õpik
   +Sg+Nom: gi_lopp ;
@@ -118,6 +124,9 @@ LEXICON tüüp_õpik
 
 
 LEXICON Omadussonad
+
+vana+A:van tüüp_kena ;
+armas+N:arm tüüp_armas ; 
 
 LEXICON tüüp_kena
   +Sg+Nom:%>a gi_lopp ;

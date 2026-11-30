@@ -36,6 +36,10 @@ P2:p
 P2:b
 T2:t      ! paaT2 : paat ~ paadi
 T2:d
+G3:g	
+G3:k
+M1:0
+M1:m
 
 ! -gi / -ki
 GK:k
@@ -90,3 +94,9 @@ GK:k <=> :Voiceless [ %{NA%}:0 | %>:0 ]* _ ;
 
 "GK > g pärast vokaali ja helilisi"
 GK:g <=> :Voiced [ %{NA%}:0 | %>:0 ]* _ ;
+
+"liige - liikme: G3 muutub k-ks nõrgas astmes"
+G3:k <=> _ M1:m :Vowel* %{NA%}:0 ;
+
+"liige - liikme: M1 muutub m-ks nõrgas astmes"
+M1:m <=> G3:k _ :Vowel* %{NA%}:0 ;
