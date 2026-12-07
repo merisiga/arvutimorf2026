@@ -29,14 +29,14 @@ LEXICON Oletused
 < C+ V C+ V "+N":0 > tüüp_pere ;
 < C* V C [a|i|o|u] "+N":0 > tüüp_ema ;
 < C V [s] [i] "+N":0 > tüüp_käsi ;
-< C V C [i] "+N":0 > tüüp_tugi ;
+< C* V C i:0 "+N":0 > tüüp_tugi ;
 < C V C [a] "+N":0 > tüüp_kena ;
 !UUED TÜÜBID
-< V+ C+ V C+ V "+N":0 > tüüp_aasta ; 
-< V+ C+ [ik] "+N":0 > tüüp_õpik ; 
-< V C V "+N":0 > tüüp_ese ;
-< C V+ C [e] "+N":0 > tüüp_liige ;
-< V C+ V [s] "+N":0 > tüüp_armas ;
+< V+ C+ a "+N":0 "+Hypot":0 > tüüp_aasta ; 
+< C* V+ C+ i k "+N":0 "+Hypot":0 > tüüp_õpik ; 
+< V C V "+N":0 "+Hypot":0 > tüüp_ese ;
+< C V+ C [e] "+N":0 "+Hypot":0 > tüüp_liige ;
+< V C+ V [s] "+N":0 "+Hypot":0 > tüüp_armas ;
 
 
 LEXICON Nimisonad
@@ -137,7 +137,7 @@ LEXICON tüüp_kena
 
 
 LEXICON tüüp_armas
-  +Sg+Nom: gi_lopp ;
+  +Sg+Nom:%>as gi_lopp ;
   :%{NA%}%>sa sg_gen_jt ; 
   +Sg+Part:%>sat gi_lopp ;            
   +Pl:%>sate semkäänded ;
