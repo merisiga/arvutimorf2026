@@ -1,0 +1,4 @@
+Panin kokku kasutades käske failis build_8kt.sh. kontrollida saab nt 
+printf "liige\nliikme\nliiget\nliikmed\nliikmete\nliikmeid\nliikmesse\nliikmegi\n" | hfst-lookup -q kt8_ana.hfst 
+ja
+printf "hupp\nhupi\nkass\nkassi\nõpiku\naastat\n" | hfst-lookup -q kt8_ana.hfst
