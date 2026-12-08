@@ -1,0 +1,65 @@
+
+Ann
+
+HJK
+
+Minu meelest on kõik korras. Kirjeldus on nii selge, et lust lugeda.
+
+Punktid: 4
+------------
+
+Dmitrii 
+
+HJK
+
+1. Oletamisi ja leksikonipõhiseid analüüse ei erista miski, s.t. pole kasutatud nt. +Hypot oletuse tähistamiseks
+2. Oletusteks on esitatud ka selliseid muuttüüpe, mis kohe kindlasti pole produktiivsed, nt. ese, tugi ja käsi
+3. Mõni häälikumuster ja temaga seotud tüübi kirjeldus pole omavahel kooskõlas, nt. armassasid	armas+N+Hypot+Pl+Part
+
+punktid: 2
+
+--------------
+karoliina
+
+Üldiselt töötab, mõned vead jäid sisse.
+katsetasin käsuga: hfst-lookup -q hw8_otsing.hfst < sonad.txt
+ (seal nt liitsõnad kenapunasena ja tuletised realistlikum ja hapniklik)
+ (hw8.strings eriti ei tööta vist selle puhul, sest sellel pole leksikoni võimalikest sõnadest ja teeb suvalisi tähejadasid. fail on olemas, aga sisu jama.)
+
+Katsetused ja märkused:
+1. sattusin "sinise" analüüsimisel probleemi otsa, sest on võimalik lemma nii "siniN1e+A+Hypot" (sinine-tüüp) kui ka "sinis+N+Hypot" (katus-tüüp), claude pakkus raskuste kasutamist. -> see näitab väiksema kaaluga tulemust enne, ainult esimeseks näitamiseks kasutada otsingut '''echo "punaselgi" | hfst-lookup -q hw8_otsing.hfst | head -n 1''', mis teeb küll olukorra keeruliseks nt liitsõnade puhul, nt "kenapunaselgi" on korrektsed +Gen ja +Nom, nii et eriti seda käsku ei kasutanud
+   -> katus-tüüp jäi välja (vt 3.), aga sama probleem nt kellukene ja aasialane puhul -> kas soolane-tüübis (seal +A) või oluline-tüübis (seal +N), kaalud aitavad õigemat valida
+   -> lisasin kaalud kõigile hüpoteetilistele, et nt sinine ilma +Hypot märgita saaks kaalu 0 ja +Hypot märgiga saaks kaalu 1
+   -> see analüüsis vaesekene muuhulgas ka kui "vaesekene vae+N+Hypot+Sg+GensekeN1e+A+Hypot+Sg+Nom 4.000000", aga kaalud teevad selle vähetõenäoliseks, mis on tore
+2. liitsõnade, nagu "kenapunane" puhul tuvastab ühe võimalusena "kenapunaN1e+A+Hypot"
+   -> suutis tuvastada liitsõnana ka koikanuu, kus mõlemad sõnad (koi ja kanuu) on oletatavad, samas sai see raskema kaalu, sest liitsõna mõlemad osad on oletused (kaaluga 1*2=2)
+3. proovisin teha katus ja harjutus tüüpe aga need on liiga sarnased ja kohati kattuvad ning ma ei tea, kuidas neid eristada
+4. hetkel jätsin kelluke:kellukese omad oluline-tüübist välja, sest ei jõudnud ke>kese twolc reegleid teha
+5. ma ei arvestanud hetkel alamtüüpe, nt 26i. idee,luu
+6. ma ei suutnud teha hapnik ja realistlik vastavalt nimisõnadeks ja omadussõnadeks, mõlemad on omadussõnadena -> sain ikkagi, jätsin lik lõpuga +A ja nik/tik lõpuka +N -> vb liiga kitsalt lahendatud, aga hetkel toimib ja ma proovisin arvestada võimalikult erinevaid näitesõnu kõigis tüüpides
+7. tuletisi vist ei erista, realistlikum ja tundelisem jäid tundmatuks, hapniklik määrab lihtsalt õnnelik-tüüpi ja oluliselt oluline-tüüpi, mis on pmst hea vist, aga ka papagoilik õnnelik-tüüpi
+   -> tundub, et viga võib olla muundurite tõttu, aga ei jõudnud veel lahendust leida
+8. šokolaadist tuvastab õigesti, aga šokolaadiste jääb tundmatuks
+
+HJK
+
+Olete võtnud ette väga laialt ja komistnud kohe tõsiste probleemide otsa. On täiesti oodatav, et nii lühikese ajaga neid kõiki ei lahenda,
+sest nad vajavadki järelemõtlemist ja paljude eri sõnadega proovimist. Meile lihtsalt ei tule kohe pähe kõik haruldasemad sõnad, mida 
+kirjeldus peaks katma. Seetõttu avastame oma kirjelduse vigasuse alles testimise käigus. 
+
+N1 jääb pindstruktuuri teisendamata sageli; viga on vist mõne twolc reegli kontekstitingimustes
+laase	laaN1e+A+Hypot+Sg+Gen	3,000000
+
+Lisaks olete omakorda kasutanud kaale tulemuste järjestamiseks, mis on lisa võrreldes räägituga.
+
+punktid: 3
+------------
+
+kätriin
+
+HJK
+
+punktid: 0
+
+
+
