@@ -1,0 +1,247 @@
+Multichar_Symbols
+
++N  ! nimisõna		/ substantive		
++A  ! omadussõna	/ adjective	
++Adv ! määrsõna		/ adverb
++PropN ! pärisnimi	/ proper name
++Hypot ! oletus
+
++Sg   ! ainsus
++Pl   ! mitmus
+
++Nom  ! nimetav			
++Gen  ! omastav 		
++Par  ! osastav			
++Ill  ! sisseütlev		
++Ine  ! seesütlev				
++Ela  ! seestütlev				
++All  ! alaleütlev		
++Ade  ! alalütlev		
++Abl  ! alaltütlev			
++Tra  ! saav				
++Trm  ! rajav			
++Ess  ! olev				
++Abe  ! ilmaütlev			
++Com  ! kaasaütlev	
+
++Gi   ! gi/ki liide	
+
+! tuletus
++Der/m            ! <-- tuletus +A --> +A+Comp     
++Der/im 	  ! <-- tuletus +A --> +A+Sup
++Der/lt           ! <-- tuletus +A --> +Adv
++Der/lik 	  ! <-- tuletus +N --> +N
++Comp             ! komparatiiv e keskvõrre
++Sup 		  ! superlatiiv e ülivõrre
+
+%>    ! morfeemi piir
+%{NA%}  ! nõrk aste
+!%#  ! sõnalõpp (liitsõna jaoks) 
+
+K1    ! k või g
+P1    ! p või b
+T1    ! t või d
+
+S1    ! s või null
+N1    ! n või s
+
+Definitions
+C = [ b|c|d|f|g|h|j|k|l|m|n|p|r|s|š|z|ž|t|v ] ;
+V = [ a|e|i|o|u|õ|ä|ö|ü ] ;
+L = V | C ;
+
+LEXICON Root
+
+Nimisonad ;
+Omadussonad ;
+Nimed ;
+Oletused ;
+
+LEXICON Nimed
+Ellen+PropN:Ellen tüüp_minut ;
+Jõgi+PropN:Jõgi tüüp_ema ;          ! käänamine perekonnananimena
+Tartu+PropN:Tartu tüüp_tartu ;
+
+LEXICON Nimisonad
+kapp+N:kapp tüüp_riik ;    ! kk > k astmevaheldus
+vaat+N:vaaT1 tüüp_riik ;   ! t > d astmevaheldus
+käsi+N:käS1i tüüp_käsi ;   ! ä > e
+süsi+N:süS1i tüüp_käsi ;   ! ü > ö 
+
+LEXICON Omadussonad
+pikk+A:pikk tüüp_külm ; 
+kena+A:kena tüüp_pesa ;
+sinine+A:siniN1e tüüp_soolane ; 
+
+LEXICON Oletused     ! soolane, õnnelik, oluline, seminar, koi
+
+! 10. soolane: tuline, vaigune, šokolaadine, vastastikune
+< L* V C V N1 e "+A":0 "+Hypot":0 > tüüp_soolane "weight: 3" ; 
+! 10. soolane: vaene -> eraldi, et see lane sõnana ei tuvastaks (muidu soolane=soo+lane)
+< C V V N1 e "+A":0 "+Hypot":0 > tüüp_soolane "weight: 3" ; 
+
+! 25. õnnelik+A: realistlik, hapnik, küsimustik
+< L+ L {lik} "+A":0 "+Hypot":0 > tüüp_õnnelik "weight: 1" ;    
+! õnnelik+N: hapnik, küsimustik
+< L+ L [n|t] {ik} "+N":0 "+Hypot":0 > tüüp_õnnelik "weight: 1" ; 
+
+! 12. oluline+A: tundeline
+< L+ l i N1 e "+A":0 "+Hypot":0 > tüüp_oluline "weight: 1" ; 
+! oluline+N: luterlane, aasialane, õppimine, kellukene, vaesekene -> lane, mine, kene
+! tegin täpsemaks, et eristuks soolane-tüübist
+< C* V V* C C* V V* C* [{la}|{mi}|{ke}] N1 e "+N":0 "+Hypot":0 > tüüp_oluline "weight: 1" ;
+! oluline+N: kelluke, vaeseke 
+!-> hetkel ei lisa, peaks tegema twolc muutusi ke>kese jaoks
+!< L+ V {ke} "+N":0 "+Hypot":0 > tüüp_oluline "weight: 1" ;
+
+! 19. seminar: karneval, komisjon, tantsijatar
+< L+ C [[a] [l|r] | {on}] "+N":0 "+Hypot":0 > tüüp_seminar "weight: 1" ;
+
+! 26. koi: kae, au, klii, rüü, ampluaa, kanuu, papagoi
+< L* V V "+N":0 "+Hypot":0 > tüüp_koi "weight: 1" ;
+
+! jäid välja lõpuks, sest ma ei suutnud neid eristada
+! katus: teos, tehas, alus
+!< L+ V V* C C* [u|i] s "+N":0 "+Hypot":0 > tüüp_katus "weight: 5" ;
+! katus JA harjutus: kuulsus, raskus, mõistetavus, hautis, eksliibris
+! harjutus: avarus, korraldus, vastavus, mälestis
+! nende erinevus ainult +Pl+Par ja lühike sisseütlev
+!< L+ C V V* C C* [u|i] s "+N":0 "+Hypot":0 > tüüp_harjutus "weight: 0" ;
+
+LEXICON tüüp_minut
+    +Sg+Nom: gi ;
+           :%>i gen_jt ;
+    +Sg+Par:%>it gi ;
+    +Pl+Par:%>eid gi ;
+        +Pl:%>ite sem_käänded ;
+        
+LEXICON tüüp_ema
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par: gi ;
+    +Pl+Par:%>sid gi ;
+        +Pl:%>de sem_käänded ;
+        
+LEXICON tüüp_tartu
+    +Sg+Nom: gi ;
+           : gen_jt ;
+    +Sg+Par:%>t gi ;
+    +Sg+Ill: gi ; 	! lühike sisseütlev
+    +Pl+Par:%>id gi ;
+        +Pl:%>te sem_käänded ;
+        
+LEXICON tüüp_riik
+    +Sg+Nom: gi ;
+           :%>%{NA%}%>i gen_jt ;
+    +Sg+Par:%>i gi ;
+    +Pl+Par:%>isid gi ;
+    +Pl+Par:%>e gi ;
+        +Pl:%>ide sem_käänded ;
+        
+LEXICON tüüp_külm
+    +Sg+Nom: gi ;
+           :%>%{NA%}%>a gen_jt ;
+    +Sg+Par:%>a gi ;
+    +Pl+Par:%>asid gi ;
+    +Pl+Par:%>i gi ;
+        +Pl:%>ade sem_käänded ;
+        
+LEXICON tüüp_käsi
+    +Sg+Nom: gi ;
+           :%{NA%} gen_jt ;
+    +Sg+Par:%>tt gi ;
+    +Pl+Par: gi ;
+        +Pl:%>te sem_käänded ;
+        
+LEXICON tüüp_pesa
+    +Sg+Nom: gi ;
+           : gen_jt ;
+    +Sg+Par: gi ;
+    +Pl+Par:%>sid gi ;
+        +Pl:%>de sem_käänded ;
+        
+LEXICON tüüp_vidin
+    +Sg+Nom: gi ;
+           :a gen_jt ;
+    +Sg+Par:at gi ;
+    +Pl+Par:%>aid gi ;
+        +Pl:%>ate sem_käänded ;
+        
+LEXICON tüüp_õnnelik
+    +Sg+Nom: gi ;
+           :%>u gen_jt ;
+    +Sg+Par:%>ku gi ;
+    +Pl+Par:%>ke gi ;
+        +Pl:%>e sem_käänded ;
+
+LEXICON tüüp_soolane
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par:%>t gi ;		! e kadu
+    +Pl+Par:%>id gi ;
+        +Pl:%>te sem_käänded ;  ! e kadu
+        
+LEXICON tüüp_katus
+    +Sg+Nom: gi ;
+           :%>e gen_jt ;   ! s->kse muutus on piisavalt harv, et ei hakka seda hetkel lisama
+    +Sg+Par:%>t gi ;
+    +Pl+Par:%>eid gi ;
+        +Pl:%>te sem_käänded ;
+        
+LEXICON tüüp_harjutus
+    +Sg+Nom: gi ;
+           :%>e gen_jt ;        
+    +Sg+Par:%>t gi ;
+    +Sg+Ill:%>se gi ; 	! lühike sisseütlev
+    +Pl+Par:%>i gi ;
+        +Pl:%>te sem_käänded ;
+        
+LEXICON tüüp_oluline
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par:%>t gi ;		! e kadu
+    +Pl+Par:%>i gi ;
+        +Pl:%>te sem_käänded ;  ! e kadu
+        
+LEXICON tüüp_seminar
+    +Sg+Nom: gi ;
+           :%>i gen_jt ;
+    +Sg+Par:%>i gi ;
+    +Pl+Par:%>e gi ;
+    +Pl+Par:%>isid gi ;
+        +Pl:%>ide sem_käänded ;    ! seminaresse on minu jaoks liiga imelik
+        
+LEXICON tüüp_koi
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par:%>d gi ;	
+    +Pl+Par:%>de gi ;
+        +Pl:%>sid sem_käänded ; 
+
+LEXICON gen_jt
+        +Pl+Nom:%>d gi ;
+        +Sg+Gen: gi ;
+    	    +Sg:%> sem_käänded ;
+  +Der/m+A+Comp:%>m tüüp_vidin ;     ! <-- tuletus
+  +Der/im+A+Sup:%>im tüüp_vidin ;    ! <-- tuletus
+    +Der/lt+Adv:%>lt # ;             ! <-- tuletus
+     +Der/lik+N:%>lik tüüp_õnnelik ; ! <-- tuletus
+    
+
+LEXICON sem_käänded
+       +Ill:sse gi ;	
+       +Ine:s gi ;	
+       +Ela:st gi ;	
+       +All:le gi ;	
+       +Ade:l gi ;	
+       +Abl:lt gi ;	
+       +Tra:ks gi ;	
+       +Trm:ni gi ;	
+       +Ess:na gi ;	
+       +Abe:ta gi ;	
+       +Com:ga gi ;
+       
+LEXICON gi
+        +Gi:gi # ; ! gi-lõpulised ei saa liitsõnad olla
+           : # ; 
+
