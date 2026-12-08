@@ -1,0 +1,31 @@
+
+
+Muunduri kasutamine pythoni programmi seest
+
+1. Installi hfst pakett (kui pole juba installitud)
+
+Selleks tee:
+sudo apt update && sudo apt-get install -y \
+    hfst \
+    python3 \
+    python3-pip \
+    python3-hfst \
+
+2. hfst teegi kasutamise näidisprogrammiks on mini_naide.py
+Seal on kasutusel üks Anni tehtud viimase kodutöö muundur.
+
+kasutusnäide ühe sõnaga, koos väljundi lihtsustamisega:
+
+python3 mini_naide.py pere.txt
+
+Kodutöö:
+
+Kasuta Anni muunduri asemel oma muundurit pythoni programmi seest.
+Lisaks ainsuse omastavale genereeri ka ainuse osastav.
+
+Proovi saavutada võimalikult suur sõnade katvus.
+
+Soovi korral tee pythoni programm ilusamaks või kasuta hoopis mõne teise pythoni programmi seest, 
+nt. mõne sellise seest, mille oled teinud mingil muul eesmärgil.
+
+
