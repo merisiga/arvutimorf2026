@@ -13,15 +13,12 @@ printf "source hw6.xfscript\n\
         quit\n" | hfst-xfst
 
 
-# piiratud muundur
+# liitsona muundur
 printf "source hw6_liide.xfscript\n\
         define fst\n\
-        define Piir \"+Cmp\":0\n\
-        read regex [@\"hw6_fono_liht.hfst\" Piir @\"hw6_fono_liht.hfst\"]\n\
-        save liitsonad.hfst\n\
-        read regex fst .o. @\"liitsonad.hfst\"\n\
+        read regex fst .o. [[@\"hw6_fono_liht.hfst\"]+]\n\
         save hw6_fono4.hfst\n\
         quit\n" | hfst-xfst
 
-hfst-fst2strings hw6_fono4.hfst > hw6.strings -L 100
+hfst-fst2strings hw6_fono4.hfst > hw6.strings -L 200
 

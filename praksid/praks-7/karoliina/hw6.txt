@@ -9,3 +9,7 @@ Ma sain lisatud liitsõna osade vahele liite "+Cmp" hw6.sh sees ja see jäi lõp
 Samas ei tööta reeglid mul ikka veel. Copilot soovitas muuta xfscripti selliseks, et see oleks pigem filter ja eemaldaks valede esiosadega ja see tundus mulle loogiline, aga see ei tööta. (Kuigi KoikSonad [[PiiratudMuundur ]* LihtsonaMuundur] ka ei töötanud, ka "+Cmp"-ga, nii et ma ei tea)
 
 Olen väga segaduses.
+
+! Uuendus
+
+Olen nüüd vist enam-vähem kõik tööle saanud?

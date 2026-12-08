@@ -1,0 +1,32 @@
+# tuletamine
+
+# defineeri pahad rajad
+
+# mis sõnaliigile järgnema peab
+
+define PahaTuletus [~[?* "+A"] "+Der/m" ?*] | [~[?* "+A"] "+Der/im" ?*] | [~[?* "+A"] "+Der/lt" ?*] | [~[?* "+N"] "+Der/lik" ?*] ;
+
+# sama tuletust mitu korda ei luba
+
+define PahaKordus [["+Der/m"] ?* ["+Der/m"]] |  [["+Der/im"] ?* ["+Der/im"]] | [["+Der/lt"] ?* ["+Der/lt"]] | [["+Der/lik"] ?* ["+Der/lik"]];
+
+# tuletusel vale vokaal -> jätab välja
+
+define PahaVokTuletus [ [{pikk}] "+A" ["+Der/m" | "+Der/im"] ?*] | [[{kena}] "+A" "+Der/im" ?*] ;
+
+# head rajad 
+
+define HeaTuletus [~[PahaTuletus] & ~[?* PahaKordus ?*] & ~[PahaVokTuletus]] ;
+
+# liitsõnad
+
+# mis sõnaliigile järgnema peab
+
+define SobivSonaliik [[[?* "+N"] ?* "+N" ?*] | [[?* "+N"] ?* "+A" ?*] | [[?* "+A"] ?* "+A" ?*]] & ~[?* "+PropN" ?*] ; 
+!define SobivSonaliik ~[?* "+PropN" ?*] ; 
+
+# kokkupanek
+
+define KoikSonad [HeaTuletus & SobivSonaliik] ; 
+
+regex KoikSonad ;

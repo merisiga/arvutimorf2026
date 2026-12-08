@@ -55,8 +55,7 @@ käsi+N:käS1i tüüp_käsi ;   ! ä > e
 süsi+N:süS1i tüüp_käsi ;   ! ü > ö 
 pikk+A:pikk tüüp_külm ; 
 kena+A:kena tüüp_pesa ;
-sinine+A:siniN1e tüüp_soolane ;
-!hele+A:hele tüüp_hele ; 
+sinine+A:siniN1e tüüp_soolane ; 
 
 LEXICON tüüp_minut
     +Sg+Nom: gi ;

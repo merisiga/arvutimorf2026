@@ -22,23 +22,24 @@ define HeaTuletus [~[PahaTuletus] & ~[?* PahaKordus ?*] & ~[PahaVokTuletus]] ;
 
 # mis sõnaliigile järgnema peab
 
-define SobivSonaliik [[[?* "+N"] ?* "+N" ?*] | [[?* "+N"] ?* "+A" ?*] | [[?* "+A"] ?* "+A" ?*]] & ~[?* "+PropN" ?*] ; 
+!define SobivSonaliik [[[?* "+N"] ?* "+N" ?*] | [[?* "+N"] ?* "+A" ?*] | [[?* "+A"] ?* "+A" ?*]] & ~[?* "+PropN" ?*] ; 
+define ValeSonaliik [?* ["+PropN"|"+Adv"] ?* ["+N" | "+A"] ?*] ;
 
 # vale lõpp, nt sinine ei saa olla liitsõna esiosa, peaks olema sini, aga jätan selle välja
 
-define ValeLopp [?* [{ne}] "+A" ?*] ;
+define ValeLopp [?* [{ne}] "+A" ?* ["+A" | "+N"] ?*] ;
 
 # ei tohi olla tuletus 
 define Tuletused ["+Der/m" | "+Der/im" | "+Der/lt" | "+Der/lik"] ;
 
-define OnTuletus [?* Tuletused ?*] ;
+define EsiTuletus [?* Tuletused ?* ["+N" | "+A" ] ?*] ; ! võtab kõik tuletised ära
 
 # head rajad 
 
-define HeaLiide [[SobivSonaliik] & ~[ValeLopp] & ~[OnTuletus]] ;
+define HalbEsiosa [[ValeSonaliik] | [ValeLopp] | [EsiTuletus]] ;
 
 # kokkupanek
 
-define KoikSonad [HeaTuletus | HeaLiide] ; 
+define KoikSonad [HeaTuletus & ~[HalbEsiosa]] ; 
 
 regex KoikSonad ;
