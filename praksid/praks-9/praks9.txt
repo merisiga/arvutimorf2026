@@ -16,7 +16,7 @@ Seal on kasutusel üks Anni tehtud viimase kodutöö muundur.
 
 kasutusnäide ühe sõnaga, koos väljundi lihtsustamisega:
 
-python3 mini_naide.py pere.txt
+python3 mini_naide.py < pere.txt
 
 Kodutöö:
 

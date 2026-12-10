@@ -13,6 +13,7 @@ Dmitrii
 HJK
 
 1. Oletamisi ja leksikonipõhiseid analüüse ei erista miski, s.t. pole kasutatud nt. +Hypot oletuse tähistamiseks
+NB! Parandus Dmitri suulise märkuse peale: +Hypot tegelikult ON KÜLL kasutatud oletuse tähistamiseks!
 2. Oletusteks on esitatud ka selliseid muuttüüpe, mis kohe kindlasti pole produktiivsed, nt. ese, tugi ja käsi
 3. Mõni häälikumuster ja temaga seotud tüübi kirjeldus pole omavahel kooskõlas, nt. armassasid	armas+N+Hypot+Pl+Part
 
@@ -49,6 +50,7 @@ kirjeldus peaks katma. Seetõttu avastame oma kirjelduse vigasuse alles testimis
 
 N1 jääb pindstruktuuri teisendamata sageli; viga on vist mõne twolc reegli kontekstitingimustes
 laase	laaN1e+A+Hypot+Sg+Gen	3,000000
+NB! Parandus Karoliina suulise märkuse peale: N1 olemasolu leksikaalses esituses EI OLE viga!
 
 Lisaks olete omakorda kasutanud kaale tulemuste järjestamiseks, mis on lisa võrreldes räägituga.
 
