@@ -1,0 +1,8 @@
+
+Proovisin teiste näidete abil korda saada oma liitsõnamoodustust ja oletamist. Tundus, et mingil määral õnnestus, lisasin praks-8 alla failid.
+Ei tahtnud ainet lõpetada allaandjana, seega proovisin ka viimast tööd lahendada.
+
+Jooksutasin käsku:
+python3 kood_praks9.py < pere.txt
+
+Tuli küll väga vähestele nimedele omastav ja osastav (mõnele ka mitte kõige õigemini), aga tuli siiski!
