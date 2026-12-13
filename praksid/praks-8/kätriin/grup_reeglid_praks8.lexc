@@ -1,0 +1,218 @@
+Multichar_Symbols
+
++N  ! nimisõna		/ substantive		
++A  ! omadussõna		/ adjective		
++Adv ! määrsõna
+
++Sg  ! ainsus	/ singular
++Pl  ! mitmus	/ plural
++Nom  ! nimetav			/ nominative	
++Gen  ! omastav 			/ genitive	
++Par  ! osastav			/ partitive	
++Ill  ! sisseütlev			/ illative	
++Ine  ! seesütlev			/ inessive	
++Ela  ! seestütlev			/ elative	
++All  ! alaleütlev			/ allative	
++Ade  ! alalütlev			/ adessive	
++Abl  ! alaltütlev			/ ablative	
++Tra  ! saav				/ translative	
++Trm  ! rajav				/ terminative	
++Ess  ! olev				/ essive	
++Abe  ! ilmaütlev			/ abessive	
++Com  ! kaasaütlev			/ comitative	
+
+! tuletus
++Der/m            ! <-- tuletus +A --> +A+comp
++Der/im           ! <-- tuletus +A --> +A+superl
++Der/lt           ! <-- tuletus +A --> +Adv
++Der/lik          ! <-- tuletus +N --> +N
++Comp             ! komparatiiv
++Superl           ! superlatiiv
++#
+
+%>                ! morfeemi piir
+%{NA%}            ! nõrk aste
+%#                ! liitsõna piir
+
+G1                ! g või null
+B1                ! b või null
+D1                ! d või null
+G2                ! GI_VOI_OSA/ki
+S1                ! s või null
+
+Definitions
+
+C = [ b|c|d|f|g|h|j|k|l|m|n|p|r|s|t|v ] ;
+V = [ a|e|i|o|u|õ|ä|ö|ü ] ;
+L = V | C ;
+
+LEXICON Root
+Nimisonad ;
+Omadussonad ;
+Oletused ;
+
+LEXICON Sonad
+Nimisonad ;
+Omadussonad ;
+
+!LEXICON Root
+
+! :Nimisonad ;
+! :Omadussonad ;
+!  :Oletused ;
+
+LEXICON Nimisonad
+    koli+N:koli tüüp_ema ; 
+    siil+N:siil tüüp_taud ;    
+    pott+N:pott tüüp_taud ;    
+    sugu+N:suG1u tüüp_ema ;
+    vidin+N:vidin tüüp_vidin ;
+    redel+N:redel tüüp_redel ;
+    paat+N:paat tüüp_vaat;
+    laup+N:laup tüüp_kaup;
+    kopp+N:kopp tüüp_sopp;
+    süsi+N:süS1i tüüp_käsi; ! praegu puudu vorm sütt
+    kaup+N:kaup tüüp_kaup;
+    tass+N:tass tüüp_taud;
+
+LEXICON Omadussonad
+   kena+A:kena tüüp_ema ;    ! pl par keni on puudu
+   torssis+A:torssis # ;
+   ilus+A:ilus tüüp_vidin;
+   hämar+A:hämar tüüp_vidin;
+   pikk+A:pikk tüüp_sopp;
+
+LEXICON Oletused
+
+! in lõpuga sõnad nt vidin (ka pirin, kädin jms)
+< L* C i n "+N":0 "+Hypot":0 > tüüp_vidin ;
+
+! topelt-konsonantlõpuline sõna nt kopp, sopp (ka sokk, nokk)
+< C V C C "+N":0 "+Hypot":0 > tüüp_sopp ;
+
+! kahe erineva vokaaliga sõnad + nõrk aste, nt kaup, laup ()
+< C V+ C "+N":0 "+Hypot":0 > tüüp_kaup ;
+
+! keskel pika sama vokaaliga sõnad nt paat (ka saak, naat)
+< C [{ee}|{uu}|{oo}|{aa}] C "+N":0 "+Hypot":0 > tüüp_vaat ;
+
+! konsonant või vokaal, aga lõpeb konsonandiga ja on omadussõna nt ilus, hämar
+< L+ L+ C "+A":0 "+Hypot":0 > tüüp_vidin ;
+
+
+LEXICON tüüp_ema
+  +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+     :%{NA%} sg_gen_jt ; 
+        +Par:%> GI ;            
+      +Pl:%>de gen_jt ;
+        +Par:%>sid GI ;
+    
+LEXICON tüüp_taud
+    +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+        :%{NA%}%>i sg_gen_jt ;
+        +Par:%>i GI ;
+        +Ill:%>i GI ;      ! lühike sisseütlev
+        +Pl:%>i%>de gen_jt ;
+            +Pl+Par:%>e GI ;
+
+LEXICON tüüp_sopp
+    +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+        :%{NA%}%>a sg_gen_jt ;
+        +Par:%>a GI ;
+        +Ill:%>a GI ;      ! lühike sisseütlev
+        +Pl:%>a%>de gen_jt ;
+            +Pl+Par:%>ade GI ;  
+
+LEXICON tüüp_kaup
+    +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+      :%>%{NA%}%>a sg_gen_jt ; 
+        +Par:%>a GI ;              
+      +Pl:%>ade gen_jt ;
+        +Pl+Par:%>asid GI ;
+
+ LEXICON tüüp_vaat
+    +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+        :%>%{NA%}%>i sg_gen_jt ;   !morfeemipiir alguses või lõpus, vist pole oluline
+        +Par:%>i GI ;              
+      +Pl:%>ide gen_jt ;
+        +Pl+Par:%>isid GI ; 
+
+LEXICON tüüp_käsi      
+    +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+        :%{NA%} gen_jt ;
+        +Par:%>tt GI ;      ! selle käänamine veel vale
+        +Pl:%{NA%}d GI ;	
+          +Pl+Par:%>te GI ;  ! siit alates mitmuse käänded ei saa õigeks süsite -> süte
+          +Pl:%>te gen_jt ;    
+
+LEXICON tüüp_usk
+    +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+           :u gen_jt ;
+        +Par:%>u GI ; 
+    +Pl:%>e gen_jt ;     
+        +Pl+Par:%>ke GI ;
+        
+LEXICON tüüp_vidin
+  +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+        :a 2C ;
+
+LEXICON tüüp_redel
+  +Sg+Nom: GI_VOI_OSA ;
+    !+Sg+Nom+#: Nimisonad ;
+    !+Sg+Nom+#: Omadussonad ;
+        :%>i 2C ;
+
+LEXICON 2C
+         : sg_gen_jt ; 
+  Sg+Par:%>t GI ;
+      +Pl:%>te gen_jt ;
+        +Pl+Par:%>id GI ;
+
+LEXICON sg_gen_jt
+      +Sg:%> gen_jt ;
+        :%> GI_VOI_OSA ;
+  +Pl+Nom:%>d GI ;
+    +Der/m+A+Comp:%>m tüüp_vidin ; ! tuletus keskvõrre
+    +Der/im+A+Superl:%>im tüüp_vidin ;        ! <-- tuletus ülivõrre
+     +Der/lt+Adv+:%>lt # ;             ! määrsõnatuletis
+     +Der/lik:%>lik tüüp_usk ;  ! omadussõna moodustamine nimisõnast - toimib, mitte just kõige õigemini
+
+
+LEXICON gen_jt
+       +Gen: GI_VOI_OSA ;
+       +Ill:sse GI ;	
+       +Ine:s GI ;	
+       +Ela:st GI ;	
+       +All:le GI ;	
+       +Ade:l GI ;	
+       +Abl:lt GI ;	
+       +Tra:ks GI ;	
+       +Trm:ni GI ;	
+       +Ess:na GI ;	
+       +Abe:ta GI ;	
+       +Com:ga GI ;	
+
+LEXICON GI
+        +GI:G2i # ;
+        # ;
+
+LEXICON GI_VOI_OSA
+        +GI_VOI_OSA:G2i # ;
+        # ;
+        +#:%# Sonad ;
