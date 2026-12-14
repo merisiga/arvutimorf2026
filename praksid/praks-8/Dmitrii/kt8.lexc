@@ -12,10 +12,9 @@ G1 B1 D1 S1 K1 K2 P1 P2 T1 T2 GK G3 M1
 
 Definitions
 
-C = [ b|c|d|f|g|h|j|k|l|m|n|p|r|s|t|v ] ;
+C = [ b|c|d|f|g|h|j|k|l|m|n|p|r|s|t|v|w|x|z|š|ž ] ;
 V = [ a|e|i|o|u|õ|ä|ö|ü ] ;
 L = V | C ;
-
 
 LEXICON Root
 
@@ -37,6 +36,11 @@ LEXICON Oletused
 < V C V "+N":0 "+Hypot":0 > tüüp_ese ;
 < C V+ C [e] "+N":0 "+Hypot":0 > tüüp_liige ;
 < V C+ V [s] "+N":0 "+Hypot":0 > tüüp_armas ;
+< L* V C+ "+N":0 "+Hypot":0 > tüüp_täpp ;          ! Ivanov, Kask, Põld
+< L+ i k "+N":0 "+Hypot":0 > tüüp_õpik ;           ! Allik, Männik
+< L* V C+ a "+N":0 "+Hypot":0 > tüüp_aasta ;       ! Kalda, Ivanova
+< L* V C+ e "+N":0 "+Hypot":0 > tüüp_pere ;        ! Tamme, Järve
+< L* V C+ [i|o|u] "+N":0 "+Hypot":0 > tüüp_ema ;   ! Kivi, Paju, Uibo
 
 
 LEXICON Nimisonad
