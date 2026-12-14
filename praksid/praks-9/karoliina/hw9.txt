@@ -1,0 +1,11 @@
+Kõik nimed said tüübi, minu meelest ka sobivad. Ma valisin iga nime puhul ühe omastava variandi, ei jätnud sisse nt jõgi vs jõgit (jätsin jõgi). Paljude nimede puhul vaatasin üle lehelt "https://eki.ee/isikunimed/" ja mitme valiku puhul valisin ühe, enamasti i-tüvelise.
+
+Kasutasin koodi: python3 hw9.py < pere.txt
+
+Jooksvalt märkused endale:
+* kasutasin jooksvalt katse.py, et leida neid, mis pole veel ühtegi analüüsi saanud, enam ei näita see midagi
+* ma ei suutnud oletustega eristada nt sild, põld, rand, mänd (ilmselt saab täiskäälikutega, aga see on tülikas), nii et märkisin need lexiconis eraldi, samuti märkisin lexiconis eraldi need, mille tüüpi esines vaid ühes sõnas (v.a rebane, sest see oli mul eelmsiest kodutööst olemas)
+* eelmisest tulenevalt muutsin hw9.py koodi nii, et alguses kontrollib, kas on lexiconis olemas ja kui ei ole, ss otsib koos +Hypot märgendiga
+* ma ei suutnud välja mõelda, kuidas oletuste puhul K1 jms sisse panna, nii et tegin spetsiifilisemad twolc reeglid 
+* tegin tugeva astme kallas:kalda jaoks, ehk kasutan NA märgendeid siis, kui algvorm on TA, ja TA märgendeid siis, kui algvorm on NA
+* kõik oletatavad tüübid said raskuseks 1, lexiconis olemas olevatel on see 0

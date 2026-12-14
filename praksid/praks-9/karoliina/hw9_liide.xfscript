@@ -1,0 +1,37 @@
+# liitsõna esi/keskosa muundur
+
+# muutujad
+
+define Number ["+Sg" | "+Pl"] ;
+define SobivKaane ["+Nom" | "+Gen" ] ;
+define MuuKaane [ "+Par" | "+Ill" | "+Ine" | "+Ela" | "+All" | "+Ade" | "+Abl" | "+Tra" | "+Trm" | "+Ess" | "+Abe" | "+Com"] ;
+!define LiitKaane [ "+Sg" SobivKaane ];
+define ValeKaane [ Number MuuKaane | "+Pl" SobivKaane ] ;
+define Tuletused ["+Der/m" | "+Der/im" | "+Der/lt" | "+Der/lik" ];
+define LiitSonaliik [ "+N" | "+A" ];
+define LihtSonaliik ["+PropN" | "+Adv" ] ;
+define KoikSonaliigid [ LiitSonaliik | LihtSonaliik ] ;
+
+# mis sõnaliigid võivad esiosas ja järelosas olla
+
+define ValeSonaliik [?* [LihtSonaliik ?* KoikSonaliigid | KoikSonaliigid ?* LihtSonaliik ] ?*] ;
+
+# valed esiosalõpud, nt sinine ei saa olla liitsõna esiosa, peaks olema sini, aga jätan selle välja
+# lisaks esiosa ei tohi lõppeda gi-ga või vale käändega
+
+define ValeLopp [?* [[{ne}] "+A" | "+Gi" | ValeKaane ] ?* KoikSonaliigid ?*] ;
+
+# esiosa ei tohi olla tuletus 
+
+define EsiTuletus [?* Tuletused ?* KoikSonaliigid ?*] ;
+
+# halvad rajad
+
+define HalbEsiosa [[ValeSonaliik] | [ValeLopp] | [EsiTuletus]] ;
+
+# kokkupanek
+
+define KoikSonad ~HalbEsiosa ; 
+
+regex KoikSonad ;
+

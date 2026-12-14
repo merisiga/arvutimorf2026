@@ -1,0 +1,284 @@
+Multichar_Symbols
+
++N ! nimi	/ proper name
++Hypot ! oletus
+
++Sg   ! ainsus
++Pl   ! mitmus
+
++Nom  ! nimetav			
++Gen  ! omastav 		
++Par  ! osastav			
++Ill  ! sisseütlev		
++Ine  ! seesütlev				
++Ela  ! seestütlev				
++All  ! alaleütlev		
++Ade  ! alalütlev		
++Abl  ! alaltütlev			
++Tra  ! saav				
++Trm  ! rajav			
++Ess  ! olev				
++Abe  ! ilmaütlev			
++Com  ! kaasaütlev	
+
++Gi   ! gi/ki liide	
+
+%>    ! morfeemi piir
+%{NA%}  ! nõrk aste (ss kui algvorm tugevas)
+%{TA%}  ! tugev aste (ss kui algvorm nõrgas)
+!%#  ! sõnalõpp (liitsõna jaoks) 
+
+K1    ! k või g
+P1    ! p või b
+T1    ! t või d
+
+S1    ! s või null
+N1    ! n või s
+
+Definitions
+C = [ b|c|d|f|g|h|j|k|l|m|n|p|r|s|š|z|ž|t|v ] ;
+V = [ a|e|i|o|u|õ|ä|ö|ü ] ;
+L = V | C ;
+
+LEXICON Root
+
+Nimed ;
+Oletused ;
+
+LEXICON Nimed
+sild+N:sild tüüp_leib ;    ! ld>ll
+põld+N:põld tüüp_paks ;    ! ld>ll
+rand+N:rand tüüp_leib ;    ! nd>nn
+mänd+N:mänd tüüp_riik ;    ! nd>nn
+väli+N:väli tüüp_ohutu ;  
+pukk+N:pukk tüüp_riik ;
+valk+N:valk tüüp_paks ;
+kõiv+N:kõiv tüüp_paks ;
+saar+N:saar tüüp_suur ; 
+orav+N:orav tüüp_aus ; 
+kangur+N:kangur tüüp_suhkur ; ! gur>gr
+kallas+N:kallas tüüp_kallas ; ! ll>ld
+teder+N:teder tüüp_koger ;    ! der>dr
+põder+N:põder tüüp_sõber ;    ! der>dr
+vaher+N:vaher tüüp_vaher ;    ! her>htr
+
+LEXICON Oletused   
+
+! konkreetsete lõpuhäälikujärjendite järgi
+! -va/-na: andrejeva, kozlova, kuzmina
+< L+ C V [{va}|{na}] "+N":0 "+Hypot":0 > tüüp_va "weight: 1" ;
+! -son: jakobson, tomson
+< L+ C {son} "+N":0 "+Hypot":0 > tüüp_seminar "weight: 1" ;
+! -in, -jev, -lov, -ev, -nov: nikitin, andrejev, pavlov, lebedev, romanov
+< L+ C [{ev}|{ov}|{in}] "+N":0 "+Hypot":0 > tüüp_in "weight: 1" ;
+! -ik: kaasik, lepik, leppik -> ei võta luik
+< L+ C {ik} "+N":0 "+Hypot":0 > tüüp_õpik "weight: 1" ;
+! ne: rebane
+< L* V C V {ne} "+N":0 "+Hypot":0 > tüüp_üldine "weight: 1" ; 
+! -es,-us: ilves, lõhmus, mõttus -> +e
+< L+ C [ {es} | {us} ] "+N":0 "+Hypot":0 > tüüp_katus "weight: 1" ;
+
+! vokaalilõpulised
+! 2 silpi II/IIIv+vok: kalda, tamme, järve, uibo -> +t
+< [ C V C | C* V V ] C V "+N":0 "+Hypot":0 > tüüp_ohutu "weight: 1" ;
+! 2 silpi Iv+vok: oja, reba, jõgi, mägi, kivi, paju, karu (v.a. väli -> välit) -> +0
+< C* V C V "+N":0 "+Hypot":0 > tüüp_ema "weight: 1" ;
+! pikk vok lõpp: kae, au, klii, rüü, ampluaa, kanuu, papagoi, puu
+< L* V V "+N":0 "+Hypot":0 > tüüp_koi "weight: 1" ;
+
+! 1-silbilised (# = defineerisin eraldi)
+! lõpu poolest sama gen ja part
+! a -> raud, hein, pärn, lepp, sepp, aas, saks, mets, ots, liiv, sild(#), rand(#)
+!	> -vvd, -vvn, -rn, -pp, vvs, -ks, -ts, -vvv
+< [L* C V [ V [d|n|v] | {rn} | {pp} | {ks} | C* {ts} ] | V [V s | {ts}]] "+N":0 "+Hypot":0 > tüüp_leib "weight: 1" ;
+! e -> luik, kukk, kask, kuusk, tamm, nõmm, järv
+!	> -k, -mm, -rv
+< C V V* [ C* k | {mm} | {rv} ] "+N":0 "+Hypot":0 > tüüp_sarv "weight: 1" ;
+! i -> pukk(#), kull, palm, toom, laur, laas, paas, roos, hunt, mitt, kütt, mänd(#), parts, kruus
+!	> -ll, -lm, -m, -r, c(c)vv(cc)s (laas/parts/kruus), -nt, -tt
+< C C* V [ V C* C* [m|r|s] | l [l|m] | [n|t] t ] "+N":0 "+Hypot":0 > tüüp_riik "weight: 1" ;
+! u -> valk, kõiv, põld -> kõik eraldi
+! muu part -> saar(t)
+
+! 2silbilised
+! -el/-er: koppel, teder, mölder, põder, vaher -> e kadu, tegelt aint koppel ja mölder sama tüüpi
+! koppel:kopli, mölder:möldri
+< C V C C e [l|r] "+N":0 "+Hypot":0 > tüüp_peegel "weight: 1" ;
+
+        
+LEXICON tüüp_ema
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par: gi ;
+    +Pl+Par:%>sid gi ;
+        +Pl:%>de sem_käänded ;
+        
+LEXICON tüüp_ohutu
+    +Sg+Nom: gi ;
+           : gen_jt ;
+    +Sg+Par:%>t gi ;
+    +Pl+Par:%>sid gi ;
+        +Pl:%>te sem_käänded ;
+        
+LEXICON tüüp_va
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par:%>t gi ;
+    +Pl+Par:%>sid gi ;
+        +Pl:%>de sem_käänded ;
+        
+LEXICON tüüp_seminar
+    +Sg+Nom: gi ;
+           :%>i gen_jt ;
+    +Sg+Par:%>i gi ;
+    +Sg+Ill:%>i gi ; 	! lühike sisseütlev
+    +Pl+Par:%>e gi ;
+    +Pl+Par:%>isid gi ;
+        +Pl:%>ide sem_käänded ; 
+        
+LEXICON tüüp_in
+    +Sg+Nom: gi ;
+           :%>i gen_jt ;
+    +Sg+Par:%>it gi ;
+    +Pl+Par:%>eid gi ;
+        +Pl:%>ite sem_käänded ;
+
+LEXICON tüüp_õpik
+    +Sg+Nom: gi ;
+           :%>u gen_jt ;
+    +Sg+Par:%>ut gi ;
+    +Pl+Par:%>uid gi ;
+        +Pl:%>ute sem_käänded ;
+        
+LEXICON tüüp_üldine
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par:%>t gi ;		! e kadu
+    +Pl+Par:%>id gi ;
+        +Pl:%>te sem_käänded ;  ! e kadu
+
+LEXICON tüüp_leib
+    +Sg+Nom: gi ;
+           :%>%{NA%}a gen_jt ;
+    +Sg+Par:%>a gi ;
+    +Pl+Par:%>u gi ;
+    +Pl+Par:%>asid gi ;
+        +Pl:%>ade sem_käänded ;
+
+LEXICON tüüp_riik
+    +Sg+Nom: gi ;
+           :%>%{NA%}i gen_jt ;
+    +Sg+Par:%>i gi ;
+    +Pl+Par:%>isid gi ;
+    +Pl+Par:%>e gi ;
+        +Pl:%>ide sem_käänded ;
+        
+LEXICON tüüp_paks
+    +Sg+Nom: gi ;
+           :%>%{NA%}u gen_jt ;
+    +Sg+Par:%>u gi ;
+    +Pl+Par:%>e gi ;
+    +Pl+Par:%>usid gi ;
+        +Pl:%>ude sem_käänded ;
+
+LEXICON tüüp_koi
+    +Sg+Nom: gi ;
+           :%> gen_jt ;
+    +Sg+Par:%>d gi ;	
+    +Pl+Par:%>sid gi ;
+        +Pl:%>de sem_käänded ; 
+
+LEXICON tüüp_sarv
+    +Sg+Nom: gi ;
+           :%>%{NA%}e gen_jt ;
+    +Sg+Par:%>e gi ;	
+    +Pl+Par:%>esid gi ;
+        +Pl:%>ede sem_käänded ; 
+        
+LEXICON tüüp_suur
+    +Sg+Nom: gi ;
+           :%>e gen_jt ;
+    +Sg+Par:%>t gi ;	
+    +Pl+Par:%>i gi ;
+        +Pl:%>te sem_käänded ; 
+        
+LEXICON tüüp_katus
+    +Sg+Nom: gi ;
+           :%>e gen_jt ;
+    +Sg+Par:%>t gi ;	
+    +Pl+Par:%>eid gi ;
+        +Pl:%>ste sem_käänded ; 
+        
+LEXICON tüüp_peegel
+    +Sg+Nom: gi ;
+           :%>i gen_jt ;
+    +Sg+Par:%>it gi ;	
+    +Pl+Par:%>eid gi ;
+        +Pl:%>ite sem_käänded ; 
+
+LEXICON tüüp_koger
+    +Sg+Nom: gi ;
+           :%>e gen_jt ;
+    +Sg+Par:%>%{TA%}e gi ;	
+    +Pl+Par:%>%{TA%}esid gi ;
+        +Pl:%>%{TA%}ede sem_käänded ; 
+        
+LEXICON tüüp_sõber
+    +Sg+Nom: gi ;
+           :%>a gen_jt ;
+    +Sg+Par:%>%{TA%}a gi ;	
+    +Pl+Par:%>%{TA%}asid gi ;
+        +Pl:%>%{TA%}ade sem_käänded ; 
+        
+LEXICON tüüp_vaher
+    +Sg+Nom: gi ;
+           :%>%{TA%}a gen_jt ;
+    +Sg+Par:%>%{TA%}at gi ;	
+    +Pl+Par:%>%{TA%}aid gi ;
+        +Pl:%>%{TA%}ate sem_käänded ; 
+
+LEXICON tüüp_aus
+    +Sg+Nom: gi ;
+           :%>a gen_jt ;
+    +Sg+Par:%>at gi ;	
+    +Pl+Par:%>aid gi ;
+        +Pl:%>ate sem_käänded ; 
+        
+LEXICON tüüp_suhkur
+    +Sg+Nom: gi ;
+           :%>u gen_jt ;
+    +Sg+Par:%>ut gi ;	
+    +Pl+Par:%>uid gi ;
+        +Pl:%>ute sem_käänded ; 
+        
+LEXICON tüüp_kallas ! s kadu, ll>ld {TA}
+    +Sg+Nom: gi ;
+           :%>%{TA%} gen_jt ;
+    +Sg+Par:%>t gi ;	
+    +Pl+Par:%>%{TA%}id gi ;
+        +Pl:%>te sem_käänded ; 
+        
+
+LEXICON gen_jt
+        +Pl+Nom:%>d gi ;
+        +Sg+Gen: gi ;
+    	    +Sg:%> sem_käänded ;
+    
+
+LEXICON sem_käänded
+       +Ill:sse gi ;	
+       +Ine:s gi ;	
+       +Ela:st gi ;	
+       +All:le gi ;	
+       +Ade:l gi ;	
+       +Abl:lt gi ;	
+       +Tra:ks gi ;	
+       +Trm:ni gi ;	
+       +Ess:na gi ;	
+       +Abe:ta gi ;	
+       +Com:ga gi ;
+       
+LEXICON gi
+        +Gi:gi # ; ! gi-lõpulised ei saa liitsõnad olla
+           : # ; 
+
