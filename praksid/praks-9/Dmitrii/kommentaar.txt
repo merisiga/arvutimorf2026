@@ -1,0 +1,1 @@
+vt tulemused failist tulemused.txt 
