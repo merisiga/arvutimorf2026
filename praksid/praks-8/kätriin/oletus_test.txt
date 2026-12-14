@@ -1,0 +1,8 @@
+laup+N+Hypot+Nom
+kopp+N+Hypot+Ill
+paat+N+Hypot+Ine
+ilus+A+Hypot+Com
+vidin+N+Sg+Nom+#ilus+A+Der/im+A+Superl+Der/lik+Pl+Ess
+vidin+N+Der/lik+Pl+Gen+#kopp+N+Par+GI
+ilus+A+Der/im+A+Superl+Sg+Nom+#pott+N+Pl+Ela
+ilus+A+Der/im+A+Superl+#paat+N+Pl+Com+GI
