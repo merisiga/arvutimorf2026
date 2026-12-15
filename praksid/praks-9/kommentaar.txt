@@ -1,0 +1,41 @@
+
+Ann
+
+HJK
+Pythoni programmi on tunduvalt edasi arendatud, võrreldes näidisega.
+Seevastu sõnade käänamismallid on sisuliselt suuresti ekslikud, s.t. ei vasta intuitsioonile ega keelekirjeldustele...
+Ja 84 sõnale 132-st ei anta üldse mingeid käändevorme.
+
+Punktid: 2
+------------
+
+Dmitrii 
+
+HJK
+Mõned sõnade käänamismallid on sisuliselt ekslikud, s.t. ei vasta intuitsioonile ega keelekirjeldustele,
+aga paljud on OK.
+
+punktid: 2
+
+--------------
+karoliina
+
+HJK
+Ainult mõned valesti käänatavat sõnad (rebaset kuzminit lebedevit jakovlevit novikovit sokolovit orlovit kozlovit ivanovit smirnovit popovit fjodorovit petrovit)
+Vene nimes on rõhk mõnikord viimasel silbil, mõnikord üle-eelviimasel ja neil juhtudel ei tohiks olla lõpus -t.
+twolc uued reeglid on korrektsed, sobivad näitesõnadega. Neid saaks muidugi üldisemaks muuta, aga see on omaette jutt.
+Oletamiseks kasutatavas häälikumallis saaks N1 kasutada nagu iga teist tähte; selle realisatsioon pindstruktuuris tuleneb twolc reeglist.
+Olete püüdnud ka defineerida üldisi malle sõnadele, mida mina ei proovikski oletada, nt. raud, hein, sepp (tüvevokaal -a), valk, kõiv (tüvevokaal -u),
+samas vast liiga detailselt 1C sõnadele, mille tüvevokaal on -i (pukk, kull jt)
+
+punktid: 3
+------------
+
+kätriin
+
+HJK
+
+punktid: 1
+
+
+
