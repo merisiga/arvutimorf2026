@@ -9,3 +9,10 @@ Jooksvalt märkused endale:
 * ma ei suutnud välja mõelda, kuidas oletuste puhul K1 jms sisse panna, nii et tegin spetsiifilisemad twolc reeglid 
 * tegin tugeva astme kallas:kalda jaoks, ehk kasutan NA märgendeid siis, kui algvorm on TA, ja TA märgendeid siis, kui algvorm on NA
 * kõik oletatavad tüübid said raskuseks 1, lexiconis olemas olevatel on see 0
+
+Parandused (muutsin lexc, twolc ja py faile)
+* rebaset -> rebast (muutsin twolc reeglit ja eemaldasin N1)
+* Ma muutsin nt teder, põder ja kallas ümber nii, et tüvi oleks alati tugevas astmes ja muutsin pythonis siinsed tüved analüüsitavateks (nt teder -> tetr). Aga kuna "kalda" on juba eraldi tüvi nimena, siis tegin "kallas" tüveks hoopis "kaldas" ja eemaldasin s-i mitte-NA puhul. See ilmselt pole just kõige parem lahendus. Kas parem on kasutada ikkagi nii NA kui ka TA vastavalt nimetava tüvele? Mitte-nimede puhul esineb omastavalisi tüvesid, nagu Kalda, ilmselt küll harvem.
+* Koondasin kpt -> gbd {NA} kokku ja eemaldasin sealt erimärgid, v.a. teder ja põder, kus kasutasin T1 ja E1, sest neis on minu meelest liiga teistsugused kontekstid
+* Koondasin d assimilatsiooni ühte reeglisse ja kasutasin erimärke, et eristada nt bänd-ist, mille ka lexc-sse lisasin võrdluseks.
+* Korrastasin veidi lexc ja twolc faile, nt tõstin lexc tüübileksikonid tähestikulisse järjekorda ja tegin twolc-is enda jaoks selgema liigenduse.

@@ -6,8 +6,6 @@ a b c d e f g h i j k l m n o p q r s š z ž t u v w õ ä ö ü x y
 A B C D E F G H I J K L M N O P Q R S Š Z Ž T U V W Õ Ä Ö Ü X Y 
 
  %{NA%}:0 ! Nõrga astme tähis ei tule pindesituses kunagi esile
- 
- %{TA%}:0 ! Tugev aste
 
  %>:0   ! Morfeemipiir ei tule pindesituses kunagi esile
  
@@ -15,24 +13,21 @@ A B C D E F G H I J K L M N O P Q R S Š Z Ž T U V W Õ Ä Ö Ü X Y
 
 ! 
 
- K1:k 
- K1:g 
- P1:p 
- P1:b 
- T1:t ! vaat
- T1:d ! vaadi
+ B1:b  ! lamba
+ B1:m  ! lammas
+ D1:d  ! mänd
+ D1:l  ! kulla
+ D1:n  ! männi
+ D1:r  ! korra
 
- K2:k
- K2:kk 
- P2:p  ! kapi
- P2:pp ! kapp
- T2:t 
- T2:tt 
+ T1:t  ! tetre
+ T1:d  ! tedre
+ E1:e  ! teder
+ E1:0  ! tedre
  
  S1:s  ! käsi
  S1:0  ! käe
- N1:n  ! sinine
- N1:s  ! sinise
+ 
 
 ;
 
@@ -52,132 +47,160 @@ Definitions
 
 Rules 
 
+
 ! ----- kaashäälikud
 
-"Nõrgas astmes vahel s kaob"
-! lexical: k ä S1 i {NA}         
+
+! ----- nõrk aste
+
+
+"Nõrgas astmes kk pp tt -> k p t"
+! lexical: k a p p {NA} i         
+! surface: k a p 0   0  i
+
+Cx:0  <=> :Cx _ %>:* :Vowel* %>:* %{NA%}: ;         
+     where Cx in ( k p t ) ;
+
+
+
+"Nõrgas astmes k p t -> g b d, kui eelneb VV või V[lmnr]"
+! lexical: v a a t i {NA}   | v a l k {NA} u
+! surface: v a a d i  0     | v a l g   0  u
+
+Cx:Cy  <=>  :Vowel [ :Vowel | [:l|:m|:n|:r] ] _ :Vowel* %>:* %{NA%}: ;         
+     where Cx in ( k p t ) 
+           Cy in ( g b d )
+     matched ;     
+
+
+
+"Nõrgas astmes d -> 0 "
+! lexical: r a u d {NA} a   | l u i k {NA} e
+! surface: r a u 0   0  a   | l u i g   0  e
+
+Cx:0  <=> :Consonant :Vowel :Vowel _ %>:* %{NA%}: ;         
+     where Cx in ( d ) ;
+
+
+"Nõrgas astmes k -> 0"
+! lexical: k a s k {NA} e  | s u u s k {NA} a      
+! surface: k a s 0   0  e  | s u u s 0   0  a
+
+Cx:0  <=> :Consonant :Vowel :Vowel* :s _ %>:* %{NA%}: ;  
+     where Cx in ( k ) ;     
+
+
+"Nõrgas astmes d -> n/l/r ja b -> m"
+! lexical: m ä n d {NA} i | k a l D1 a S1 {NA} 
+! surface: m ä n n   0  i | k a l  l a  s  0   
+
+Cx:Cy <=> Cy: _ :Vowel* :Consonant* %>:* %{NA%}: ;
+     where Cx in ( D1 D1 D1 B1 ) 
+           Cy in (  n  l  r  m )
+     matched ;
+
+
+"Nõrgas astmes mitte-nimetavas vahel s kaob"
+! lexical: k ä S1 i {NA} 
 ! surface: k ä  0 e  0 
 
-Cx:Cy  <=> _ :Vowel* %>:* %{NA%}: ;        
+Cx:Cy  <=> _ Vowel: %>: %{NA%}: ;        
      where Cx in ( S1 ) 
            Cy in (  0 )
      matched ;
 
 
-"Nõrgas astmes k p t -> g b d"
-! lexical: v a a T1 i {NA}         
-! surface: v a a  d i  0 
 
-Cx:Cy  <=> _ :Vowel* %>:* %{NA%}: ;         
-     where Cx in ( K1 P1 T1 ) 
-           Cy in (  g  b  d )
+
+! ----- tetr -> teder/tedr>e
+! ei pannud kokku t>d ja T1>d, sest T1 kontekst on spetsiifilisem ja kattuks valedes kohtades
+
+
+"Nõrgas astmes T1 -> d "
+! lexical: t e T1 E1 r   | t e T1 E1 r {NA} e
+! surface: t e  d  e r   | t e  d  0 r   0  e
+
+Cx:Cy <=> _ E1: r: %>:* %{NA%}: ;
+     where Cx in ( T1 ) 
+           Cy in (  d )
      matched ;
 
-"Nõrgas astmes kk pp tt -> k p t"
-! lexical: k a p p {NA}          
-! surface: k a p 0   0 
 
-Cx:0  <=> :Cx _ %>:* :Vowel* %>:* %{NA%}: ;         
-     where Cx in ( k p t ) ;
+"Nimetavas nõrgas astmes E1 -> e" 
+! lexical: t e T1 E1 r
+! surface: t e  d  e r 
+
+Cx:Cy <=> T1: _ :r %{NA%}: ;
+     where Cx in ( E1 ) 
+           Cy in (  e )
+     matched ;
+
+
+
+
+! ----- muud kaashäälikumuutused
+
 
 "Helitu hääliku järel gi > ki"
 ! lexical: k a p p > g i
 ! surface: k a p p > k i
 
-g:k  <=>  :Voiceless %>:* _ :i .#.;
+Cx:Cy  <=>  :Voiceless %>:* _ :i .#.;
+     where Cx in ( g ) 
+           Cy in ( k )
+     matched ;
+
 
 "Mitte-nimetavas ne -> se"
-! lexical: s i n i N1 e >
-! surface: s i n i  s e >
+! lexical: s i n i n e > 
+! surface: s i n i s e >
 
-Cx:Cy <=> _ e: %>: ;
-     where Cx in ( N1 ) 
-           Cy in (  s )
+Cx:s <=> :Consonant :Vowel _ e: %>: ;
+     where Cx in ( n ) ;
+
+
+"Tugevas astmes vahel s kaob"
+! lexical: k a l D1 a S1 
+! surface: k a l  d a  0 
+
+Cx:Cy <=> D1: :Vowel _ %>: \%{NA%}: ; 
+     where Cx in ( S1 ) 
+           Cy in (  0 )
      matched ;
-     
-! spetsiifiliste oletuslike sõnade jaoks
 
-"Mitte-nimetavas ne -> se (kui pole N1) "
-! lexical: s i n i n e >
-! surface: s i n i s e 0
 
-n:s <=> :Consonant :Vowel _ e: %>: ;
 
-"Mitte-nimetavas el/er/ur -> 0l (e kadu, mitte h järel, nt vaher:vahtra) "
-! lexical: p õ d e r > | k a n g u r >
-! surface: p õ d 0 r 0 | k a n g 0 r 0
+
+! el/er/ur sõnade muutused mitte-nimetavas
+
+
+"Mitte-nimetavas el/er/ur -> 0l/0r (e kadu, v.a h järel, kus e -> t) "
+! lexical: p õ d e r > a | k a n g u r > u
+! surface: p õ d 0 r 0 a | k a n g 0 r 0 u
 
 Cx:0 <=> [d:|g:|p:] _ [ r: | l:] %>: ;
      where Cx in ( e u ) ;
-     
-"Tugevas astmes der -> tre (d -> t)"
-! lexical: t e d e r {TA} | p õ d e r {TA}
-! surface: t e t 0 r  0   | p õ t 0 r  0
 
-d:t <=> :Consonant :Vowel _ e: r: %>:* %{TA%}: ;
 
-"Tugevas astmes her -> htr (e -> t)"
-! lexical: v a h e r {TA}
-! surface: v a h t r  0
+"Mitte-nimetavas her -> htr (e -> t)"
+! lexical: v a h e r >
+! surface: v a h t r 0
 
-e:t <=> :Consonant :Vowel h: _ r: %>:* %{TA%}: ;
-     
-"Nõrgas astmes nd>nn"
-! lexical: m ä n d {NA}
-! surface: m ä n n   0 
-
-d:n <=> :Consonant :Vowel :n _ %>:* %{NA%}: ;
-
-"Nõrgas astmes ld>ll"
-! lexical: p õ l d {NA}
-! surface: p õ l l   0 
-
-d:l <=> :Consonant :Vowel :l _ %>:* %{NA%}: ;
-
-"Nõrgas astmes lk>lg"
-! lexical: v a l k {NA}
-! surface: v a l g   0 
-
-k:g <=> :Consonant :Vowel :l _ %>:* %{NA%}: ;
-
-"Nõrgas astmes nt>nd"
-! lexical: h u n t {NA}
-! surface: h u n d   0 
-
-t:d <=> :Consonant :Vowel :n _ %>:* %{NA%}: ;
-
-"Nõrgas astmes vvd -> vv0 jne"
-! lexical: r a u d {NA}    | l u i k {NA}
-! surface: r a u 0   0     | l u i g   0
-
-Cx:Cy  <=> :Consonant :Vowel :Vowel _ %>:* %{NA%}: ;         
-     where Cx in ( d k ) 
-           Cy in ( 0 g )
+Cx:Cy <=> :Consonant :Vowel h: _ r: %>: ;
+     where Cx in ( e ) 
+           Cy in ( t )
      matched ;
 
-"Nõrgas astmes sk -> s0"
-! lexical: k a s k {NA}          
-! surface: k a s 0   0 
-
-k:0  <=> :Consonant :Vowel :Vowel* :s _ %>:* %{NA%}: ;  
-
-"Tugevas astmes s kadu"
-! lexical: k a l l a s {TA}
-! surface: k a l d a 0  0
-
-s:0 <=> :Consonant :Vowel _ %>:* %{TA%}: ; 
-
-"Tugevas astmes ll -> ld"
-! lexical: k a l l a s {TA}
-! surface: k a l d a 0  0
-
-l:d <=> :Consonant :Vowel :l _ :Vowel s: %>:* %{TA%}: ;
-
-"Mitte-nimetavas pp -> p "
+     
+"Mitte-nimetavas pp -> p, kui järgneb el "
 ! lexical: k o p p e l >
 ! surface: k o p 0 0 l >
 
-p:0  <=> :Consonant :Vowel p: _ e: l: %>:* ; 
+Cx:0  <=> :Consonant :Vowel Cx: _ e: l: %>: ; 
+     where Cx in ( p ) ;
+
+
+
 
 ! ----- täishäälikud
 
@@ -186,18 +209,23 @@ p:0  <=> :Consonant :Vowel p: _ e: l: %>:* ;
 ! lexical: s u G1 u {NA}
 ! surface: s o  0 o  0 
 
-Vx:Vy  <=>  [.#. | Consonant] :Vowel S1:0    _  %>:* %{NA%}: ;
-            [.#. | Consonant]    _   S1:0 :Vowel %>:* %{NA%}: ;
+Vx:Vy  <=>  [.#. | Consonant] :Vowel :0    _  %>:* %{NA%}: ;
+            [.#. | Consonant]    _   :0 :Vowel %>:* %{NA%}: ;
        where Vx in ( u i ü )
              Vy in ( o e ö )
        matched;
        
-"N1-e ja t vahel e kadu"
-! lexical: s i n i N1 e > t
-! surface: s i n i  s 0 > t
 
-e:0 <=> N1: _ %>: t: ;
+"n ja t vahel e kadu "
+! lexical: s i n i n e > t
+! surface: s i n i s 0 > t
+
+Vx:0 <=> :Consonant :Vowel n:  _ %>: t: ;
+     where Vx in ( e ) ;
        
+
+
+
 ! ----- ti > si muutuse tagajärjed
 
 
@@ -205,14 +233,14 @@ e:0 <=> N1: _ %>: t: ;
 ! lexical: k ä S1 i > t e
 ! surface: k ä  0 0 > t e
 
-i:0  <=> [.#. | Consonant] :Vowel :0 _ %>:* :t ;
+Cx:0  <=> [.#. | Consonant] :Vowel :0 _ %>:* :t ;
+     where Cx in ( i ) ;
+
 
 "Enne t-d S1(i) > 0 " ! S1 muutmine
 ! lexical: k ä S1 i > t e
 ! surface: k ä  0 0 > t e
 
-Cx:Cy  <=> [.#. | Consonant] :Vowel _ i: %>:* :t ;       
-     where Cx in ( S1 ) 
- 	   Cy in ( 0 ) 
-     matched;
+Cx:0  <=> [.#. | Consonant] :Vowel _ i: %>: :t ;       
+     where Cx in ( S1 ) ;
 

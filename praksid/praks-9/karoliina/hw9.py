@@ -6,22 +6,25 @@ import hfst
 # set up an input stream & read the transducer
 tr =  hfst.HfstInputStream('./hw9_fono4.hfst').read()
 
+k22ne = "+Sg+Par" # siia kääne
 def tee(algne):
-    kuidas = "+N+Sg+Gen"
+    if algne in ["teder","põder"]:
+        print(algne)
+        algne = algne[:-3]+"tr"
+    elif algne == "kallas":    
+        print(algne)
+        algne = algne[:-3]+"das"
+    kuidas = "+N" + k22ne
     otsi = algne + kuidas 
     tulem = tr.lookup(otsi)
+    if not tulem:
+        kuidas = "+N+Hypot" + k22ne
+        otsi = algne + kuidas 
+        tulem = tr.lookup(otsi)
+    print(otsi)
     for vorm, kaal in tulem:
         tul = vorm.replace("@_EPSILON_SYMBOL_@", "")
-        print(otsi)
         print("> " + tul, kaal)
-    if not tulem:
-        kuidas = "+N+Hypot+Sg+Gen"
-        otsi = algne + kuidas 
-        print(otsi)
-        tulem = tr.lookup(otsi)
-        for vorm, kaal in tulem:
-            tul = vorm.replace("@_EPSILON_SYMBOL_@", "")
-            print("> " + tul, kaal)
 
 if __name__ == '__main__':
     for rida in sys.stdin:
